@@ -18,16 +18,6 @@ jobs:
           channel: stable
           flutter-version: '3.50.3'
       - run: flutter --version
-      - name: Resolve and verify the committed dependency lockfile
-        run: |
-          flutter pub get
-          if ! git diff --quiet -- pubspec.lock; then
-            echo '::error::Flutter SDK requires an updated dependency lockfile.'
-            echo 'REGENERATED_LOCK_START'
-            cat pubspec.lock
-            echo 'REGENERATED_LOCK_END'
-            exit 1
-          fi
-          flutter pub get --enforce-lockfile
+      - run: flutter pub get --enforce-lockfile
       - run: flutter test --no-pub
       - run: flutter build web --no-pub
