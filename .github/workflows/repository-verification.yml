@@ -16,7 +16,18 @@ jobs:
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
         with:
           channel: stable
+          flutter-version: '3.50.3'
       - run: flutter --version
-      - run: flutter pub get --enforce-lockfile
+      - name: Resolve and verify the committed dependency lockfile
+        run: |
+          flutter pub get
+          if ! git diff --quiet -- pubspec.lock; then
+            echo '::error::Flutter SDK requires an updated dependency lockfile.'
+            echo 'REGENERATED_LOCK_START'
+            cat pubspec.lock
+            echo 'REGENERATED_LOCK_END'
+            exit 1
+          fi
+          flutter pub get --enforce-lockfile
       - run: flutter test --no-pub
       - run: flutter build web --no-pub
