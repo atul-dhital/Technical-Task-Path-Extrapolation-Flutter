@@ -163,3 +163,5 @@ For manual validation scenarios, see:
 ## License
 
 MIT
+
+**Last Updated:** 2026-12-18
