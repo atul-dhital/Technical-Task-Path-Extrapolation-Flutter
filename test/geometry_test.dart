@@ -17,7 +17,7 @@ void main() {
 
       final selected = ReductionStep.reduce(candidates, p2);
       
-      expect((selected - const Offset(10, 10)).distance, lessThan(0.1));
+      expect((selected.bestPoint - const Offset(10, 10)).distance, lessThan(0.1));
     });
 
     test('Path Generation: Catmull-Rom produces valid spline', () {
